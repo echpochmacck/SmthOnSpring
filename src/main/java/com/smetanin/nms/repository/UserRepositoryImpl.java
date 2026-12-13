@@ -2,6 +2,7 @@ package com.smetanin.nms.repository;
 
 import com.smetanin.nms.entity.User;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -21,7 +22,7 @@ public class UserRepositoryImpl implements UserRepository {
     public User findByLogin(String login) {
         return entityManager.createQuery("from User where login = :login", User.class)
                 .setParameter("login", login)
-                .getSingleResult()
+                .getSingleResultOrNull()
                 ;
     }
 
