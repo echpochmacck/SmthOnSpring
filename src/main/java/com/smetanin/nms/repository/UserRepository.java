@@ -10,4 +10,5 @@ public interface UserRepository {
     public User findByLogin(String login);
     public List<User> getAllUsers();
 
+
 }

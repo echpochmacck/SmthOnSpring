@@ -2,6 +2,7 @@ package com.smetanin.nms.config;
 
 import com.smetanin.nms.handlers.RestAccessDeniedHandler;
 import com.smetanin.nms.handlers.RestUnauthorizedHandler;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -53,6 +54,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/roles").hasAnyRole("ADMIN")
                         .anyRequest().authenticated()
                 )
 //                настиройка сессии
@@ -71,7 +73,18 @@ public class SecurityConfig {
                         )
                         .accessDeniedHandler(restAccessDeniedHandler)
                 )
-                .csrf(csrf -> csrf.disable());
+                .csrf(csrf -> csrf.disable())
+                .logout(logout -> logout
+                        .logoutUrl("/api/auth/logout")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            response.setStatus(HttpServletResponse.SC_NO_CONTENT);
+                        }).permitAll()
+                )
+
+        ;
 
         return http.build();
     }
