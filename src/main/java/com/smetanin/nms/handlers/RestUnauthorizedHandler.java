@@ -21,7 +21,7 @@ public class RestUnauthorizedHandler implements AuthenticationEntryPoint {
 
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
-        response.setStatus(HttpStatus.FORBIDDEN.value());
+        response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         ApiError body = new ApiError(HttpStatus.UNAUTHORIZED.value(), "Unauthorized", authException.getMessage());
         objectMapper.writeValue(response.getWriter(), body);
