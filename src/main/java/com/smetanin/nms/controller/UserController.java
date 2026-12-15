@@ -1,12 +1,15 @@
 package com.smetanin.nms.controller;
 
+import com.smetanin.nms.dto.ApiResponse;
+import com.smetanin.nms.dto.UserCreateDto;
 import com.smetanin.nms.dto.UserDto;
+import com.smetanin.nms.helpers.ApiResponseBuilder;
 import com.smetanin.nms.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -15,7 +18,17 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/users/{id}")
-    private UserDto getUser(@PathVariable("id") int id) {
-        return userService.findById(id);
+    private ResponseEntity<ApiResponse<UserDto>> getUser(@PathVariable("id") int id) {
+        return ApiResponseBuilder.ok(userService.findById(id));
+    }
+
+    @GetMapping("/users")
+    private ResponseEntity<ApiResponse<List<UserDto>>> getAllUsers() {
+        return ApiResponseBuilder.ok(userService.findAll());
+    }
+
+    @PostMapping("/users")
+    private ResponseEntity<ApiResponse<UserDto>> createUser(@RequestBody UserCreateDto dto) {
+        return ApiResponseBuilder.ok(userService.createUser(dto));
     }
 }

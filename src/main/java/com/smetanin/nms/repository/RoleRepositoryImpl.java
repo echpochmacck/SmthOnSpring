@@ -26,6 +26,6 @@ public class RoleRepositoryImpl implements RoleRepository{
 
     @Override
     public List<Role> findAll() {
-        return entityManager.createQuery("from Role").getResultList();
+        return entityManager.createQuery("from Role", Role.class).getResultList();
     }
 }

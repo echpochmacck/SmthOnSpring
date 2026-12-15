@@ -3,6 +3,8 @@ package com.smetanin.nms.entity;
 
 import jakarta.annotation.Generated;
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
 
@@ -35,9 +37,11 @@ public class User {
     @Column
     private boolean enabled;
 
-    @Column
+    @CreationTimestamp
+    @Column(name="created_at", updatable = false)
     private Date created_at;
 
+    @UpdateTimestamp
     @Column
     private Date updated_at;
 
