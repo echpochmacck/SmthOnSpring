@@ -12,4 +12,7 @@ public interface UserService {
     public List<UserDto> findAll();
 
     public UserDto createUser(UserCreateDto user);
+    public UserDto updateUser(UserCreateDto user, int id);
+
+    public void delete(int id);
 }
